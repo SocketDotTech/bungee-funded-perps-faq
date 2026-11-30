@@ -534,7 +534,16 @@ If there's a market you'd like to see, [request it here](https://forms.gle/dsM71
 
 ### Can I trade on mobile?
 
-There's no Bungee Funded Perps mobile app at the moment. The terminal is web-based, so you trade it in the browser.
+Yes. You can trade in the Bungee terminal from your phone's browser.
+
+### Is there a Bungee mobile app for Funded Perps?
+
+Bungee offers a progressive web app (PWA) you can add to your phone's home screen. There’s no separate App Store or Google Play download. To install it, open [Bungee](https://app.bungee.exchange/swap) on your phone.
+
+- **Android (Chrome)** — Open the ⋮ menu, tap **Install and create shortcut** (or **Add to Home screen**), then **Install**.
+- **iPhone (Safari)** — Tap **Share** → **Add to Home Screen**, turn on **Open as Web App** if shown, then tap **Add**.
+
+Open Bungee from your home screen, sign in, and choose **Funded Perps** → **Dashboard** to see your accounts.
 
 ### What happens during extreme volatility?
 
