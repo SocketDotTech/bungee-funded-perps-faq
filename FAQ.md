@@ -767,6 +767,15 @@ Each trader has a separate **$30,000 One Shot Black allocation cap**. We count t
 
 **NQ-PERP** tracks Nasdaq-100 futures. **ES-PERP** tracks S&P 500 futures. Only the **$25K Futures challenge** and its funded accounts can trade these markets. Both stages trade these two markets exclusively. Check the [challenge page](https://app.bungee.exchange/funded-perps#pricing) for availability.
 
+### Which CME futures contracts should I follow for NQ-PERP and ES-PERP?
+
+As of December 1, 2026, look up these December 2026 contracts on your charting platform:
+
+- **NQZ6** (CME E-mini Nasdaq-100) for **NQ-PERP**.
+- **ESZ6** (CME E-mini S&P 500) for **ES-PERP**.
+
+At the quarterly rollover, Bungee switches to the next expiry. The Bungee market names stay the same.
+
 ### How much do I make or lose when the index moves one point?
 
 On either market, **one Bungee contract gains or loses $1 per index point**. If you buy two contracts and sell 10 points higher, you make $20 before fees and funding. Selling 10 points lower gives you a $20 loss before costs. You can trade fractional contracts, and the gain or loss scales with your size.
