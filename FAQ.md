@@ -107,6 +107,8 @@ _Buying a challenge, the three tracks, and what happens when you pass._
 
 One-step challenges in three tracks: **Classic**, **Pro** and **Turbo**. Each track comes in a range of account sizes. Profit targets and maximum drawdown differ by track; daily loss is 3% for all three.
 
+The separate $25K Futures challenge trades only NQ-PERP and ES-PERP.
+
 Current account sizes, prices and rules are on the [challenge page](https://app.bungee.exchange/funded-perps#pricing), which is always the source of truth.
 
 ### What's the difference between Classic, Pro and Turbo?
@@ -334,6 +336,8 @@ Yes. There is no general news-trading ban: you can hold positions through high-i
 
 Yes. There's no requirement to close positions at the end of the day or before the weekend, and crypto perpetual markets trade 24/7.
 
+You can hold NQ-PERP and ES-PERP through a CME closure. Trading resumes when the market reopens.
+
 Funding is charged every hour, and unrealized losses affect equity and breach checks around the clock. At 00:00 UTC, the daily floor is recalculated from settled balance, excluding open P&L. Your live equity is checked immediately against the new floor, so holding through midnight can result in a breach at reset. The static maximum drawdown floor continues to apply.
 
 ---
@@ -477,11 +481,15 @@ A higher leverage setting or position-size cap doesn't override the restriction.
 
 Example: opening and closing a $10,000 position costs about **$3.00** in total.
 
+NQ-PERP and ES-PERP have separate fees: 0% maker and 0.0025% taker.
+
 Posted fees reduce both settled balance and risk equity. Fees posted before 00:00 UTC are included in the balance used for the new daily floor. Fees posted after reset affect the live equity breach check without recalculating that day's floor. They also affect drawdown and payouts.
 
 ### Is there funding?
 
 Yes. Funding is charged **every hour** on the notional of your open positions. The rate is dynamic: it moves with market conditions, and the dashboard shows the charges applied to your account.
+
+For NQ-PERP and ES-PERP, both longs and shorts pay a fixed 0.014% per day, collected hourly even while the market is closed.
 
 Two things to know about how it works here:
 
@@ -508,6 +516,8 @@ You can edit the price of an ordinary resting limit order. A triggered protectio
 ### What price triggers my stop-loss or take-profit?
 
 **Executed Hyperliquid trade prices received by Bungee trigger TP/SL, not the mark price.** For a long position, a stop-loss triggers at or below its trigger price and a take-profit at or above it. For a short position, the directions are reversed. A trade exactly at the trigger price counts, and a brief crossing can trigger protection even if the next trade moves back.
+
+For NQ-PERP and ES-PERP, eligible CME futures trades trigger TP/SL.
 
 For a paired TP/SL, the first eligible trade selects one leg and cancels its sibling. Triggering fixes the exit quantity; later position growth doesn't enlarge that exit. Execution is capped to the remaining position and can't reverse it. All remaining protections for that position close when it becomes flat.
 
@@ -748,3 +758,39 @@ The offer is limited to **3,000 paid evaluation accounts across all traders**. A
 ### How much One Shot Black allocation can I have?
 
 Each trader has a separate **$30,000 One Shot Black allocation cap**. We count the current equity of your active One Shot Black evaluation and funded accounts together, plus any valid pending checkout reservations. For example, if your active accounts total $20,500, you have $9,500 available, so another $10,000 account would exceed the cap. If trading profits take you above $30,000, your existing accounts stay open. The cap applies when adding an account.
+
+---
+
+## 12. NQ-PERP and ES-PERP Markets
+
+### What are NQ-PERP and ES-PERP, and which accounts can trade them?
+
+**NQ-PERP** tracks Nasdaq-100 futures. **ES-PERP** tracks S&P 500 futures. Only the **$25K Futures challenge** and its funded accounts can trade these markets. Both stages trade these two markets exclusively. Check the [challenge page](https://app.bungee.exchange/funded-perps#pricing) for availability.
+
+### How much do I make or lose when the index moves one point?
+
+On either market, **one Bungee contract gains or loses $1 per index point**. If you buy two contracts and sell 10 points higher, you make $20 before fees and funding. Selling 10 points lower gives you a $20 loss before costs. You can trade fractional contracts, and the gain or loss scales with your size.
+
+### What does it cost to open, hold, and close an index position?
+
+A **maker fill** pays no trading fee. A **taker fill** costs **0.0025%** of the value filled. Opening a $100,000 position with a market order costs $2.50. Closing it with another market order at the same value costs another $2.50.
+
+Longs and shorts both pay **0.014% per day** in funding, collected hourly. At a constant $100,000 position value, that’s about $0.58 per hour, or $14 over 24 hours. Funding continues during daily breaks and over the weekend.
+
+### Can I hold an index position through a market closure? What happens to my stop-loss?
+
+Yes. You can hold through the daily trading break, weekends, and holiday closures. While the market is closed, you can cancel a pending order. Opening or closing a trade, placing a new order, or changing an order’s price must wait until the market reopens.
+
+Your stop can trigger on the first eligible CME trade after reopening. If the market opens below your stop on a long position, your exit can fill below the price you set.
+
+### Why is my fill price different from the index price on my screen?
+
+The **mark price** is halfway between the best bid and ask on the underlying CME future. Bungee uses it to calculate your open profit or loss and check your account limits.
+
+Your **fill price** comes from Bungee’s order book. If the mark is 27,050, the best available buy price can be higher and the best available sell price can be lower. A larger order can fill at several prices, which affects your average fill price.
+
+### Do I need to close my position when the futures contract rolls over?
+
+No. Bungee switches to the next underlying CME futures contract each quarter. Your position stays open. Bungee adjusts your entry price and active stop-loss and take-profit levels for the price difference between contracts, preserving your open profit or loss. The rollover itself carries no trading fee.
+
+**Resting limit orders are cancelled during the rollover.** If you still want one of those orders, place it again after trading resumes.
