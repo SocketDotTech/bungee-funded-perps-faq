@@ -372,26 +372,24 @@ No. The profit target only applies to the challenge. Once you're funded there's 
 
 ### How and when can I request a payout?
 
-You can request a payout when you have an eligible withdrawable balance, KYC approval and available payout allowance. There is no minimum number of trading days.
+You can request a payout when you have an eligible withdrawable balance, KYC approval and no active 24-hour request window. There is no minimum number of trading days.
 
 There are two separate steps:
 
 - **Claim account profit:** the account must be active, reconciled and current on risk, with no breach, open positions, pending orders, holds or active protection. All eligible settled profit above the original balance is claimed, the profit split is applied, and the account resets.
-- **Request payment:** eligible amounts in your user-wide withdrawable balance can be requested within your remaining payout allowance. A request can use an existing balance without claiming new profit from an account.
+- **Request payment:** your full eligible user-wide withdrawable balance is paid without a dollar cap on normal funded accounts. A request can use an existing balance without claiming new profit from an account.
 
-The default allowance is **$20,000 of gross profit per user per UTC calendar day**, before the split. Accepted requests consume allowance when created. Unused dollar allowance remains for the current UTC day, but you can submit only one accepted payout request every rolling 24 hours across all normal and Instant funded accounts. The allowance **renews at 00:00 UTC every day**, even if you used only part of it. The 24-hour timer starts when you submit the accepted request, not when it is approved or paid. Midnight does not reset it. A later rejection does not release the window; failed requests and exact retries do not consume or restart it. Referral withdrawals remain separate.
+You can submit **one accepted payout request every rolling 24 hours** across all normal and Instant funded accounts. The timer starts when you submit the accepted request, not when it is approved or paid. Midnight does not reset it. A later rejection does not release the window; failed requests and exact retries do not consume or restart it. Referral withdrawals remain separate.
 
-When only the dollar allowance is exhausted, eligible claimed profit can still accumulate in your withdrawable balance. During an active 24-hour request window, new claims through the payout endpoint also wait; the profit stays in your trading account. Requests submitted in separate 24-hour windows may remain pending, but every accepted request consumes balance and allowance. A subsequent rejection is final and restores neither.
+During an active request window, new claims through the payout endpoint also wait; profit stays in your trading account. Requests submitted in separate windows may remain pending. Rejection is final and does not restore the requested balance or release the window.
 
-Payouts remain subject to compliance and trading-rule review. Check your dashboard for your available balance, remaining allowance and any wait time.
+Payouts remain subject to compliance and trading-rule review. Check your dashboard for available profit and any wait time.
 
 ### How much can I take out at once?
 
-Your payment is limited by your eligible withdrawable balance and the trader share of your remaining gross payout allowance. The default allowance is **$20,000 gross per user per UTC calendar day**, shared across funded accounts, before the profit split. At the standard 80% split, $20,000 gross corresponds to $16,000 for you.
+Normal funded payouts have **no dollar cap**. Each request pays your full eligible payout balance after the trader split. For example, $25,000 gross pays $20,000 at the standard 80% split.
 
-For example, an accepted $5,000 gross request leaves $15,000 of gross allowance for that UTC day, but the next request must wait until 24 hours after the original request. Requests accepted on the same UTC day share that allowance. It renews at 00:00 UTC; unused allowance does not carry forward, and earlier days do not reduce today's allowance.
-
-Profit above the allowance stays in your withdrawable balance for a later UTC day. Your dashboard shows the current allowance and when you can request more.
+Instant Funded retains a separate **$5,000 gross per-user UTC daily allowance**, renewed at 00:00 UTC. Only the allowed profit is claimed; excess stays in the Instant trading account. The shared 24-hour request window also applies.
 
 ### What's the minimum payout?
 
@@ -414,9 +412,9 @@ For example, a $10,000 Classic funded account with a $35,000 settled balance has
 
 The maximum drawdown floor is $9,400, giving a $600 maximum-drawdown buffer. The default 3% daily-loss limit also applies: its $9,700 floor leaves $300 before a daily-loss breach at $10,000 equity.
 
-With a fresh $20,000 gross payout allowance, you can request $16,000 of the credited trader share. The remaining $4,000 trader share, representing $5,000 gross profit, stays withdrawable for a later UTC day. After consuming the daily allowance, the remaining balance can be requested after both the next UTC allowance renewal and 24 hours from the original request.
+The normal request pays the full $20,000 trader share. The next accepted request must wait until 24 hours after the original request, subject to eligibility.
 
-The account stays funded, and you don't need a new challenge. A claim doesn't clear an unresolved breach or investigation. A rejected external payout doesn't restore the requested balance or consumed allowance.
+The account stays funded, and you don't need a new challenge. A claim doesn't clear an unresolved breach or investigation. A rejected external payout doesn't restore the requested balance or release the 24-hour window.
 
 ### Can a payout be reviewed or denied?
 
