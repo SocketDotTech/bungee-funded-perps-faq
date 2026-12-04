@@ -24,7 +24,7 @@ One thing to be clear about: in this model you're being evaluated on the trading
 2. **Pass the challenge:** hit the profit target without reaching the daily loss limit or maximum drawdown.
 3. **Verify your identity:** complete KYC after you pass, before trading your funded account or receiving payouts.
 4. **Trade your funded account.**
-5. **Get paid:** request payouts in USDC. You keep 80% of your profits.
+5. **Get paid:** claim eligible funded profits, then withdraw approved USDC from your Bungee Wallet. You keep 80% of your profits.
 
 ### What is a challenge?
 
@@ -219,7 +219,7 @@ The drawdown percentages are **6% for Classic, 5% for Pro and 3% for Turbo**. Th
 
 Live risk equity is compared against that floor; reaching or falling below it breaches. Open-position P&L, fees and funding all affect the check. The daily loss floor uses settled balance at the UTC reset, so it can differ from the maximum drawdown floor. You must stay above both.
 
-When eligible funded-account profit is claimed, the account resets to its original balance and default risk limits. The trader's share enters a separate user-wide withdrawable balance and doesn't increase trading equity or drawdown allowance.
+When eligible funded-account profit is claimed, the account resets to its original balance and default risk limits. The trader's share enters review and, once approved, becomes available in the separate Bungee Wallet. It doesn't increase trading equity or drawdown allowance.
 
 ### What happens if I breach a rule?
 
@@ -265,7 +265,7 @@ Bot activity, HFT and scalping are still prohibited. Holding trades longer doesn
 
 Bungee monitors order and execution logs, trading frequency, order-to-trade and cancellation ratios, holding times, repeated sizes and timing, evidence of automation, and how much activity or profit comes from these patterns. Related accounts may be reviewed together.
 
-Payouts may be held during an investigation. If prohibited bot activity, HFT or scalping is confirmed, **the applicable payout request is denied.** Bungee may also restrict trading, suspend or breach an account, or take other action under the rulebook.
+Profit claims may be held during an investigation. If prohibited bot activity, HFT or scalping is confirmed, **the applicable claim is denied.** Bungee may also restrict trading, suspend or breach an account, or take other action under the rulebook.
 
 ### Do I have to use a stop-loss?
 
@@ -302,7 +302,7 @@ The full list, and how breaches are handled, is in the [Bungee Funded Perps rule
 
 No. Using software, scripts, automated trading systems or APIs to make trading decisions or automatically submit, modify or cancel orders is prohibited on challenge and funded accounts. Ordinary stop-loss and take-profit orders you configure aren't, by themselves, bot activity.
 
-Bungee monitors automation and coordinated activity. Confirmed prohibited bot activity leads to denial of the applicable payout request and may lead to further enforcement under the rulebook.
+Bungee monitors automation and coordinated activity. Confirmed prohibited bot activity leads to denial of the applicable profit claim and may lead to further enforcement under the rulebook.
 
 ### Can I follow trade ideas from others?
 
@@ -348,11 +348,11 @@ _How and when you get paid._
 
 ### Can I withdraw the profits I make?
 
-Yes. Eligible settled profit on a funded account can be claimed into your **user-wide withdrawable balance**, after the applicable profit split. Unrealized profit isn't withdrawable.
+Yes. You can claim eligible settled profit from a funded account. Unrealized profit isn't claimable. Your share after the applicable profit split is reviewed before it becomes available in your Bungee Wallet.
 
 Claiming new account profit requires an active, reconciled funded account with current risk checks and no breach, open positions, pending orders, holds or active protection. The claim takes all eligible settled profit above the original account balance and resets the account to that original balance.
 
-You can then request an external payout from your withdrawable balance, subject to KYC, compliance review and your remaining gross payout allowance. Claims from multiple funded accounts share the same user-wide balance and allowance. See the payout questions below for timing and limits.
+Once approved, the USDC appears in your Wallet. It is not sent to an external address when you claim it. You can then request a withdrawal from the Wallet to a receiving address on Base or BNB Chain. Profit still under review cannot be withdrawn or used for purchases. See the questions below for claim rules and Wallet withdrawals.
 
 ### What's the profit split?
 
@@ -364,57 +364,67 @@ Your funded account keeps the drawdown rules of the challenge you passed. The sa
 
 For Classic, Pro and Turbo, the daily loss floor is calculated from settled balance at the UTC reset; the maximum drawdown floor uses the original starting balance. Both are enforced against live risk equity, including open-position P&L and pending funding. Reaching or falling below either floor is a hard breach.
 
-Claiming eligible settled profit resets the funded account to its original balance and default risk limits. The trader's share is credited to a separate user-wide withdrawable balance, as explained below.
+Claiming eligible settled profit resets the funded account to its original balance and default risk limits. The trader's share enters review and, once approved, is credited to the separate Bungee Wallet, as explained below.
 
 ### Is there a profit target on a funded account?
 
-No. The profit target only applies to the challenge. Once you're funded there's no target to hit and no time limit; you keep trading inside the risk limits and request payouts when you have withdrawable profit.
+No. The profit target only applies to the challenge. Once you're funded there's no target to hit and no time limit; you keep trading inside the risk limits and claim eligible profit when available.
 
 ### How and when can I request a payout?
 
-You can request a payout when you have an eligible withdrawable balance, KYC approval and no active 24-hour request window on the selected account. There is no minimum number of trading days.
+You can claim funded-account profit when your account is eligible, your KYC is approved and that account has no active 24-hour claim window. There is no minimum number of trading days.
 
 There are two separate steps:
 
-- **Claim account profit:** the account must be active, reconciled and current on risk, with no breach, open positions, pending orders, holds or active protection. All eligible settled profit above the original balance is claimed, the profit split is applied, and the account resets.
-- **Request payment:** your full eligible user-wide withdrawable balance is paid without a dollar cap on normal funded accounts. A request can use an existing balance without claiming new profit from an account.
+- **Claim account profit:** the account must be active, reconciled and current on risk, with no breach, open positions, pending orders, holds or active protection. All eligible settled profit above the original balance is claimed, the profit split is applied, and the account resets. Your share enters review and is added to your Wallet only after approval.
+- **Withdraw from Wallet:** once funds are approved and available, choose an amount and request a USDC transfer to your receiving address. You do not need to claim new profit to withdraw funds already in your Wallet.
 
-You can submit **one accepted payout request per account every rolling 24 hours**, for both normal and Instant Funded. A request on one account does not start or extend another account’s window. The timer starts when you submit the accepted request, not when it is approved or paid. Midnight does not reset it. A later rejection does not release the window; failed requests and exact retries do not consume or restart it. Referral withdrawals remain separate.
+You can submit **one accepted profit claim per account every rolling 24 hours**, for both normal and Instant Funded. A claim on one account does not start or extend another account’s window. The timer starts when the claim is accepted, not when it is approved or credited to the Wallet. Midnight does not reset it. A later rejection does not release the window; failed requests and exact retries do not consume or restart it. Wallet and referral withdrawals are separate from this account claim window.
 
-During an account’s active request window, new claims from that account through the payout endpoint also wait; profit stays in your trading account. Requests from different accounts or separate windows may remain pending. Rejection is final and does not restore the requested balance or release the window.
+During an account’s active window, new claims from that account must wait; profit stays in your trading account. Claims from different accounts or separate windows may remain pending. Rejection is final and does not restore the claimed balance or release the window.
 
-Payouts remain subject to compliance and trading-rule review. Check your dashboard for available profit and any wait time.
+Claims remain subject to compliance and trading-rule review. Check your dashboard for available profit, funds under review, approved Wallet funds and any wait time.
 
 ### How much can I take out at once?
 
-Normal funded payouts have **no dollar cap**. Each request pays your full eligible payout balance after the trader split. For example, $25,000 gross pays $20,000 at the standard 80% split.
+Normal funded profit claims have **no dollar cap**. Each claim takes all eligible profit from that account. For example, $25,000 in eligible gross profit gives you $20,000 at the standard 80% split, subject to approval before it reaches your Wallet.
 
-Instant Funded retains a separate **$5,000 gross per-user UTC daily allowance**, renewed at 00:00 UTC. Only the allowed profit is claimed; excess stays in the Instant trading account. Each Instant account also has its own 24-hour request window; the dollar allowance remains shared across the user’s Instant accounts.
+Instant Funded retains a separate **$5,000 gross per-user UTC daily allowance**, renewed at 00:00 UTC. Only the allowed profit is claimed; excess stays in the Instant trading account. Each Instant account also has its own 24-hour claim window; the dollar allowance remains shared across the user’s Instant accounts.
+
+Once approved funds are in your Wallet, you can request all or part of the available USDC. A Wallet withdrawal does not use the funded account's 24-hour claim window or the Instant Funded daily allowance.
 
 ### What's the minimum payout?
 
-The minimum payout is **$150 after Bungee's profit split**. At the standard 80% trader share, that corresponds to $187.50 in gross profit.
+The minimum for a funded profit claim is **$150 after Bungee's profit split**. At the standard 80% trader share, that corresponds to $187.50 in gross profit. The claim minimum does not apply again when you withdraw approved funds from your Wallet.
 
 ### How long does a payout take?
 
-Bungee aims to process valid payout requests within **1 business day.** That's a target, not a guarantee. It can take longer if:
+Bungee aims to process valid funded profit claims within **1 business day.** That's a target, not a guarantee. It can take longer if:
 
 - KYC is incomplete
 - a compliance or risk review is needed
 - the payout involves unusual or thin-market profits
 - there's a technical or operational issue
 
+Approved profit becomes available in your Wallet after review. Wallet withdrawals are reviewed separately before USDC is sent to your address; their status appears under **Payouts → Withdrawals**.
+
+### How do I withdraw from my Bungee Wallet?
+
+Open **Payouts → Withdrawals** or the **Wallet** in your account menu. Enter an amount up to your approved Wallet balance, choose Base (USDC) or BNB Chain (Binance-Peg USDC), and confirm the receiving address. Bungee reviews the request before sending it. You can track it under Withdrawals. Funds still under review cannot be withdrawn, and withdrawals may be temporarily paused. A pause does not remove your approved Wallet balance.
+
+The Wallet is a balance in your Bungee account, separate from a crypto wallet you connect to Trade. Withdrawing to an external address does not claim more trading profit or reset a funded account. Wallet withdrawals are separate from the funded account's 24-hour claim window and Instant Funded daily allowance.
+
 ### What happens to my account after a payout?
 
-Your trading account resets when you **claim its eligible settled profit**, rather than every time an external payment is approved or sent. A claim takes all eligible settled profit above the original balance, applies the profit split, credits your user-wide withdrawable balance and restores the account's original balance and risk baseline.
+Your trading account resets when you **claim its eligible settled profit**, not when the claim is approved or you later withdraw from the Wallet. A claim takes all eligible settled profit above the original balance, applies the profit split and restores the account's original balance and risk baseline. Your share enters review before it becomes available in your Wallet.
 
-For example, a $10,000 Classic funded account with a $35,000 settled balance has $25,000 of gross eligible profit. Claiming it credits $20,000 to your withdrawable balance at the 80% split and resets the trading balance to $10,000.
+For example, a $10,000 Classic funded account with a $35,000 settled balance has $25,000 of gross eligible profit. Claiming it puts your $20,000 share under review at the 80% split and resets the trading balance to $10,000. Once approved, the $20,000 appears in your Wallet for withdrawal.
 
 The maximum drawdown floor is $9,400, giving a $600 maximum-drawdown buffer. The default 3% daily-loss limit also applies: its $9,700 floor leaves $300 before a daily-loss breach at $10,000 equity.
 
-The normal request pays the full $20,000 trader share. The next accepted request from this account must wait until 24 hours after its original request, subject to eligibility. Other funded accounts may request independently.
+After approval, you can withdraw all or part of the $20,000 from your Wallet. The next accepted profit claim from this account must wait until 24 hours after its original claim, subject to eligibility. Other funded accounts may claim independently.
 
-The account stays funded, and you don't need a new challenge. A claim doesn't clear an unresolved breach or investigation. A rejected external payout doesn't restore the requested balance or release the 24-hour window.
+The account stays funded, and you don't need a new challenge. A claim doesn't clear an unresolved breach or investigation. A rejected funded profit claim doesn't restore the claimed balance or release the 24-hour window. A later Wallet withdrawal doesn't reset the trading account.
 
 ### Can a payout be reviewed or denied?
 
@@ -427,9 +437,9 @@ Yes. Bungee may manually review payouts and trading, especially when profits com
 - suspicious or coordinated trading
 - bot activity, HFT or scalping
 
-Payouts may be held during an investigation. Confirmed prohibited bot activity, HFT or scalping means the applicable payout request is denied. Other ineligible payouts may also be denied, and payouts credited in error may be reversed.
+Profit claims may be held during an investigation. Confirmed prohibited bot activity, HFT or scalping means the applicable claim is denied. Other ineligible claims may also be denied, and Wallet credits made in error may be reversed.
 
-An accepted external payout request consumes withdrawable balance and allowance. If that request is subsequently rejected, neither is restored.
+An accepted funded profit claim starts that account's 24-hour window. If the claim is subsequently rejected, the claimed amount is not added to your Wallet and the window is not released. Wallet withdrawals have their own review and status history.
 
 ### Do I have to pay tax on my payouts?
 
