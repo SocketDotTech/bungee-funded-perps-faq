@@ -372,16 +372,16 @@ No. The profit target only applies to the challenge. Once you're funded there's 
 
 ### How and when can I request a payout?
 
-You can request a payout when you have an eligible withdrawable balance, KYC approval and no active 24-hour request window. There is no minimum number of trading days.
+You can request a payout when you have an eligible withdrawable balance, KYC approval and no active 24-hour request window on the selected account. There is no minimum number of trading days.
 
 There are two separate steps:
 
 - **Claim account profit:** the account must be active, reconciled and current on risk, with no breach, open positions, pending orders, holds or active protection. All eligible settled profit above the original balance is claimed, the profit split is applied, and the account resets.
 - **Request payment:** your full eligible user-wide withdrawable balance is paid without a dollar cap on normal funded accounts. A request can use an existing balance without claiming new profit from an account.
 
-You can submit **one accepted payout request every rolling 24 hours** across all normal and Instant funded accounts. The timer starts when you submit the accepted request, not when it is approved or paid. Midnight does not reset it. A later rejection does not release the window; failed requests and exact retries do not consume or restart it. Referral withdrawals remain separate.
+You can submit **one accepted payout request per account every rolling 24 hours**, for both normal and Instant Funded. A request on one account does not start or extend another account’s window. The timer starts when you submit the accepted request, not when it is approved or paid. Midnight does not reset it. A later rejection does not release the window; failed requests and exact retries do not consume or restart it. Referral withdrawals remain separate.
 
-During an active request window, new claims through the payout endpoint also wait; profit stays in your trading account. Requests submitted in separate windows may remain pending. Rejection is final and does not restore the requested balance or release the window.
+During an account’s active request window, new claims from that account through the payout endpoint also wait; profit stays in your trading account. Requests from different accounts or separate windows may remain pending. Rejection is final and does not restore the requested balance or release the window.
 
 Payouts remain subject to compliance and trading-rule review. Check your dashboard for available profit and any wait time.
 
@@ -389,7 +389,7 @@ Payouts remain subject to compliance and trading-rule review. Check your dashboa
 
 Normal funded payouts have **no dollar cap**. Each request pays your full eligible payout balance after the trader split. For example, $25,000 gross pays $20,000 at the standard 80% split.
 
-Instant Funded retains a separate **$5,000 gross per-user UTC daily allowance**, renewed at 00:00 UTC. Only the allowed profit is claimed; excess stays in the Instant trading account. The shared 24-hour request window also applies.
+Instant Funded retains a separate **$5,000 gross per-user UTC daily allowance**, renewed at 00:00 UTC. Only the allowed profit is claimed; excess stays in the Instant trading account. Each Instant account also has its own 24-hour request window; the dollar allowance remains shared across the user’s Instant accounts.
 
 ### What's the minimum payout?
 
@@ -412,7 +412,7 @@ For example, a $10,000 Classic funded account with a $35,000 settled balance has
 
 The maximum drawdown floor is $9,400, giving a $600 maximum-drawdown buffer. The default 3% daily-loss limit also applies: its $9,700 floor leaves $300 before a daily-loss breach at $10,000 equity.
 
-The normal request pays the full $20,000 trader share. The next accepted request must wait until 24 hours after the original request, subject to eligibility.
+The normal request pays the full $20,000 trader share. The next accepted request from this account must wait until 24 hours after its original request, subject to eligibility. Other funded accounts may request independently.
 
 The account stays funded, and you don't need a new challenge. A claim doesn't clear an unresolved breach or investigation. A rejected external payout doesn't restore the requested balance or release the 24-hour window.
 
