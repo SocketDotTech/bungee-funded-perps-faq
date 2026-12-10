@@ -645,18 +645,22 @@ One-time. You pay once per challenge, and that's it: there's no subscription, no
 
 ### Can I have more than one account?
 
-Yes. There are two separate allocation caps per trader, based on the combined nominal starting sizes of active accounts in each stage:
+Yes. Standard accounts have two overlapping capacity limits:
 
-| Account stage   | Maximum combined active account size |
-| --------------- | -----------------------------------: |
-| Challenges      |                         **$300,000** |
-| Funded accounts |                         **$110,000** |
+| Limit | What counts |
+| --- | --- |
+| **$300,000 purchase capacity** | Current equity of active challenges, passed challenges queued for funded activation, and active funded accounts opened from challenges |
+| **$110,000 funded capacity** | Current equity of active funded accounts opened from challenges |
 
-For example, you can hold three $100,000 challenges and, at the same time, one $100,000 funded account plus one $10,000 funded account. Each stage is counted independently; there isn't a single combined cap across both stages.
+Funded equity counts toward both limits. You cannot hold $300,000 of challenge equity plus another $110,000 of funded equity under these standard limits.
 
-The caps count nominal starting account size, not current equity, margin used, position notional or per-trade exposure. Closed accounts don't count. Each account keeps its own risk limits and position restrictions.
+For example, $100,000 in active challenges, $100,000 in queued passed challenges, and $100,000 in active funded equity use all $300,000 of purchase capacity. The funded accounts use $100,000 of the $110,000 funded limit, leaving only $10,000 for another funded activation.
 
-You can buy several challenges in a single purchase, provided your total active challenge allocation stays within $300,000. Funded allocation must separately stay within $110,000.
+Capacity uses current equity: settled balance plus unrealized P&L and the signed effect of pending funding. It does not use nominal starting sizes, margin used or position notional to measure existing usage. The starting size of a new challenge or funded account must fit the relevant remaining capacity.
+
+Passing a challenge does not free purchase capacity. A passed challenge stays in the $300,000 calculation while queued, with no expiry, but does not use funded capacity until its funded account is created. The funded account then replaces its passed source, counted once. Failed and closed accounts free capacity; closing a funded account does not make its old source count again.
+
+Market gains above a limit do not force existing accounts to close or cancel a saved pass. They can prevent another purchase or funded activation until there is enough capacity. Demo accounts are excluded; Instant Funded and products with dedicated allocation pools have separate limits. Each account still has its own risk limits and position restrictions.
 
 ### When do I need to complete KYC?
 
