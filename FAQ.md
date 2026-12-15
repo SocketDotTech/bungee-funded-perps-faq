@@ -734,6 +734,10 @@ From the referrals page in your dashboard, which shows your commission rate, tot
 
 When you have commission available, request a payout and it's paid in **USDC on Base**. Referral payouts are processed manually and are separate from funded-account payouts, so the two don't affect each other.
 
+### When are referral commissions paid out?
+
+We pay referral commissions **every Friday**. If you request a payout **before 09:30 UTC (3:00 p.m. IST) on Friday**, we’ll pay you that same Friday. Requests submitted at or after the cutoff are paid the following Friday.
+
 ---
 
 ## 11. One Shot Accounts
