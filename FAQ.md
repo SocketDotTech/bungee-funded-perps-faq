@@ -529,7 +529,7 @@ For NQ-PERP and ES-PERP, eligible CME futures trades trigger TP/SL.
 
 For a paired TP/SL, the first eligible trade selects one leg and cancels its sibling. Triggering fixes the exit quantity; later position growth doesn't enlarge that exit. Execution is capped to the remaining position and can't reverse it. All remaining protections for that position close when it becomes flat.
 
-**Risk equity, daily-loss and maximum-drawdown breaches, evaluation passes and liquidations still use mark prices.** A trade-based stop-loss doesn't guarantee that it will execute before a mark-based breach or liquidation.
+**Bungee uses the latest accepted trade price in each market to calculate risk equity and check whether you've reached your evaluation target.** On evaluation and funded accounts, Bungee checks risk equity against your plan's daily loss and maximum drawdown limits, where applicable. Position liquidation and maintenance margin still use mark prices. A stop-loss doesn't guarantee execution before an account breach or liquidation.
 
 ### Is my TP/SL trigger price also my fill price?
 
@@ -542,7 +542,7 @@ For example, a long's $100 stop-loss can trigger on a $99.90 trade while the mar
 
 ### Why can my TP/SL, chart and mark price show different prices?
 
-They serve different purposes. TP/SL uses individual executed trades, while the mark is used for risk checks. Chart candles summarize a time interval; Bungee widens their high and low when needed to include its own committed fills. A candle touching your trigger is not, by itself, proof that an eligible trade crossed it while your protection was active. Use order and trade history to check the actual trigger and fills.
+They serve different purposes. TP/SL uses individual executed trades, while the mark is used for position liquidation and maintenance margin. Chart candles summarize a time interval; Bungee widens their high and low when needed to include its own committed fills. A candle touching your trigger is not, by itself, proof that an eligible trade crossed it while your protection was active. Use order and trade history to check the actual trigger and fills.
 
 ### Can you add a market I want to trade?
 
@@ -582,11 +582,11 @@ _How TP/SL triggers, execution and partial fills work, and how they interact wit
 
 ### Why did the chart price pass my TP/SL without triggering it?
 
-**TP/SL triggers use mark price, which can differ from the prices shown on the chart.** A candle touching your trigger level doesn’t necessarily mean mark price reached it.
+**Only eligible trades executed while your TP/SL is active can trigger it.** A candle can include trades from before your protection became active.
 
-For a **long**, SL triggers when mark price reaches or falls below your stop, and TP triggers when it reaches or rises above your target. For a **short**, the directions are reversed.
+For a **long**, SL triggers at or below your stop and TP at or above your target. For a **short**, SL triggers at or above your stop and TP at or below your target.
 
-For example, suppose your long position has an SL at **$100**. The chart shows a low of **$99.90**, but mark price only falls to **$100.10**. Your SL hasn’t triggered because mark price is still above $100. It triggers when **mark price reaches $100 or lower**.
+For example, a candle’s low of **$99.90** occurred before your **$100** stop-loss on a long position became active. If every eligible trade since then has been above $100, your stop hasn’t triggered.
 
 ### Why did my TP/SL execute at a different price?
 
@@ -810,7 +810,7 @@ Your stop can trigger on the first eligible CME trade after reopening. If the ma
 
 ### Why is my fill price different from the index price on my screen?
 
-The **mark price** is halfway between the best bid and ask on the underlying CME future. Bungee uses it to calculate your open profit or loss and check your account limits.
+The **mark price** is halfway between the best bid and ask on the underlying CME future. Position liquidation and maintenance margin use this price. Bungee uses the latest accepted CME trade price to calculate your open profit or loss and check your account limits.
 
 Your **fill price** comes from Bungee’s order book. If the mark is 27,050, the best available buy price can be higher and the best available sell price can be lower. A larger order can fill at several prices, which affects your average fill price.
 
